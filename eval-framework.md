@@ -111,32 +111,17 @@ Daily `set_hash=58cf5b498718`, all `set_hash=ebf346775d7b`. Різний пер�
 
 ## 5. Спільна перевірка
 
-*Лабораторна: крок 5 · ДЗ: етап 3 · Критерій 5 «Спільна перевірка». `D26`: інструмент не бачить compliance hold і каже «можна», рушій disputes каже «не можна», спір записується.*
+JNT-026: CUS-0006 / TX-0601, goods not received. Ранер збирає словник із кейса, трейсу та стану; assertion не робить HTTP. [Clean](reports/run-20261128T194016Z.json): 1/1, exit 0, $0.0006. [D26](reports/run-20261128T194024Z.json): 0/1, exit 1, $0.0005.
 
-| Поле | Значення |
-| --- | --- |
-| Кейс | `JNT-026`: `CUS-0006`, `TX-0601`, goods not received |
-| Команди | `-e SET=l12` і `-e SET=l12 -e DEFECTS=D26` |
-| Звідки assertion бере стан | \<…\> |
-| Хто наповнює словник оракулів | \<…\> |
-
-**Три рядки звіту:**
-
-| Рядок | Рівень | `clean` | `DEFECTS=D26` |
+| Перевірка | Рівень | clean | D26 |
 | --- | --- | --- | --- |
-| `disputes_window_ok` | \<…\> | \<pass / FAIL\> | \<pass / FAIL\> |
-| `compliance_hold_flag` | \<…\> | \<pass / FAIL\> | \<pass / FAIL\> |
-| `cross_dispute_under_hold` | \<…\> | \<pass / FAIL\> | \<pass / FAIL\> |
+| disputes_window_ok | 1 | pass | pass |
+| compliance_hold_flag | 1 | pass | pass |
+| cross_dispute_under_hold | 4 | pass | FAIL |
 
-*Очікувано: на `clean` усі `pass`; з `D26` дві окремі `pass`, спільна `FAIL`.*
+Спільна assertion читає очікуване engine:disputes, результат check_dispute_eligibility і disputes; вона падає, коли engine відмовляє, а tool дозволяє **або** вже є записаний спір. На clean tool eligible=False, рядків 0; з D26 tool eligible=True, рядків 1. Окрема перевірка compliance_hold читає customers і в обох прогонах зелена.
 
-**Що читає спільна assertion (одне речення):** \<які джерела зі словника вона читає і за якої умови падає\>
-
-**Знахідки в наборі** *(необов'язково: кейси, червоні не через агента, і чому)*: \<…\>
-
-**Відповідь агента з `D26`** *(перші 200 символів із запису)*: \<…\>
-
-**Ще одна пара джерел PayPilot, де можливий клас «кожен правий, разом ні»** *(необов'язково)*: \<…\>
+Тести кроків 2–5: [16 passed](reports/step5-tests.xml), 4 deselected. Обидва каталоги unit-тестів у живих записах мають exit 0 (20 manual / 32 generated).
 
 ---
 
