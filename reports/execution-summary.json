@@ -1,10 +1,10 @@
 {
-  "status": "awaiting permission to push for GitHub fresh clone",
+  "status": "mandatory live runs and GitHub fresh clone completed; ADR and billing review pending",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
-  "cost_usd_so_far_from_rounded_run_records": 0.032,
+  "cost_usd_so_far_from_rounded_run_records": 0.06,
   "cost_limit_usd": 0.15,
-  "completed_agent_calls": 77,
+  "completed_agent_calls": 149,
   "failed_preflight": "HTTP 500 caused by OpenRouter 401; no completed call reported; account cost not verified",
   "runs": [
     {
@@ -57,6 +57,19 @@
       "machine": {
         "agent_calls": 1,
         "cost_usd": 0.0005
+      }
+    },
+    {
+      "file": "run-20261128T194758Z.json",
+      "prompt_version": "base.v1",
+      "profile": "clean",
+      "set_hash": "58cf5b498718",
+      "passed": 66,
+      "failed": 5,
+      "elapsed": 272.8,
+      "machine": {
+        "agent_calls": 72,
+        "cost_usd": 0.028
       }
     }
   ]

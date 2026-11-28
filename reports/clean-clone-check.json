@@ -1,0 +1,37 @@
+{
+  "source": "GitHub HTTPS clone of codex/hw11-eval-framework",
+  "source_url": "https://github.com/roman-olshevskiy/paypilot-hw11.git",
+  "tested_commit": "497b1c4a730fa3f47731bc6a924f487d9be25661",
+  "clone_initial_worktree_clean": true,
+  "local_env_file_present": false,
+  "external_environment": {
+    "STAND_DIR": "../paypilot-stand-shared",
+    "L11_DIR": "../paypilot-hw10"
+  },
+  "record": "run-20261128T194758Z.json",
+  "record_sha256": "52f0a9cf85d7e4154c92fc1e66b014d1c03b613f13be00d42177de184e1ea8f0",
+  "step_tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "daily_exit_code": 1,
+  "compare_exit_code": 0,
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 20,
+      "failed": 0,
+      "summary": "20 passed in 0.22s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 32,
+      "failed": 0,
+      "summary": "32 passed in 0.29s"
+    }
+  },
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "limits": "External live stand and prior HW10 test tree remain prerequisites; this is not a self-contained stand clone."
+}
