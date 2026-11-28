@@ -1,0 +1,4 @@
+services:
+  stand:
+    volumes:
+      - ../paypilot-hw10/agent-prompt/base.v4.md:/stand/prompts/base.v1.md:ro
