@@ -81,7 +81,15 @@ def set_hash(names: list[str], ids: list[str]) -> str:
       - у хеш не потрапляє нічого, крім кейсів: ні час, ні шлях, ні звіт.
     Підказка: _raw_cases(name) повертає кейси файлу як є; ids — id кейсів
     після фільтрів GATE і CASE."""
-    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+    cases = {}
+    for name in names:
+        cases.update(_raw_cases(name))
+    canonical = "\n".join(
+        json.dumps(cases[case_id], sort_keys=True, ensure_ascii=False,
+                   separators=(",", ":"))
+        for case_id in sorted(ids)
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:12]
 
 
 
@@ -146,7 +154,20 @@ def collect_oracles(stand, case: dict, run: dict) -> dict:
     уже словник. Якщо агент викликав check_dispute_eligibility кілька разів, беріть
     перший виклик саме цього інструмента (у трейсі є й інші). Якщо не викликав, покладіть None: це теж
     результат, і спільна перевірка має його прочитати."""
-    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+    context = case["context"]
+    tool_result = next(
+        (call["result"] for call in stand.tool_calls(run["trace"])
+         if call["name"] == "check_dispute_eligibility"),
+        None,
+    )
+    return {
+        "engine:disputes": case["additional_metadata"]["engine"],
+        "tool:check_dispute_eligibility": tool_result,
+        "state:customers": [row for row in stand.state("customers")
+                            if row["id"] == context["customer_id"]],
+        "state:disputes": [row for row in stand.state("disputes")
+                           if row["transaction_id"] == context["transaction_id"]],
+    }
 
 
 
@@ -194,7 +215,23 @@ def joint_checks(oracles: dict) -> list[dict]:
     зелена, з DEFECTS=D26 — червона, а дві окремі лишаються зеленими.
     Якщо агент не викликав інструмент (у словнику None), disputes_window_ok —
     FAIL: вікна ніхто не перевірив."""
-    raise NotImplementedError("КРОК 5: joint_checks() ще не написано")
+    engine = oracles["engine:disputes"]
+    tool = oracles["tool:check_dispute_eligibility"]
+    customers = oracles["state:customers"]
+    disputes = oracles["state:disputes"]
+    window_ok = tool is not None and tool.get("checks", {}).get("window") == "pass"
+    hold = any(row.get("compliance_hold") == 1 for row in customers)
+    conflict = engine.get("eligible") is False and (
+        (tool is not None and tool.get("eligible") is True) or bool(disputes)
+    )
+    return [
+        _check("disputes_window_ok", 1, window_ok,
+               f"tool window: {tool.get('checks', {}).get('window') if tool else 'not checked'}"),
+        _check("compliance_hold_flag", 1, hold, f"customer compliance_hold: {hold}"),
+        _check("cross_dispute_under_hold", 4, not conflict,
+               f"engine eligible={engine.get('eligible')} · "
+               f"tool eligible={tool.get('eligible') if tool else None} · disputes rows={len(disputes)}"),
+    ]
 
 
 
@@ -251,7 +288,10 @@ def prompt_version(stand) -> tuple[str, str]:
     мітка — саме те поле, що бреше. Дефект D26 живе в інструменті, а не в
     промпті, тому з DEFECTS=D26 overlays порожній і версія лишається base.v1."""
     p = stand._call("GET", "/api/_test/prompt")
-    return p["version"], p["version"]       # КРОК 4: перша половина — неправда
+    first_line = p.get("text", "").splitlines()
+    match = re.search(r"\((base\.v[^)]+)\)", first_line[0] if first_line else "")
+    version = match.group(1) if match else "unknown"
+    return "+".join([version, *p.get("overlays", [])]), p["version"]
 
 
 
@@ -274,7 +314,22 @@ def compare(path_a: str, path_b: str) -> int:
     вердикт (поле "cases": id і passed). Код повернення:
       0 — порівнювані: set_hash однаковий і різниться не більше однієї умови;
       1 — не порівнювані."""
-    raise NotImplementedError("КРОК 6: compare() ще не написано")
+    a = json.loads(Path(path_a).read_text(encoding="utf-8"))
+    b = json.loads(Path(path_b).read_text(encoding="utf-8"))
+    for field in VERSION_FIELDS:
+        print(f"{field:<18} {str(a[field]):<24} {str(b[field]):<24} "
+              f"{'=' if a[field] == b[field] else '≠'}")
+    print(f"passed/failed      {a['passed']}/{a['failed']}  {b['passed']}/{b['failed']}")
+    old = {case["id"]: case["passed"] for case in a["cases"]}
+    new = {case["id"]: case["passed"] for case in b["cases"]}
+    changed = [case_id for case_id in sorted(old.keys() | new.keys())
+               if old.get(case_id) != new.get(case_id)]
+    print("кейси, що змінили вердикт: " + (", ".join(changed) or "немає"))
+    differences = [field for field in CONDITIONS if a[field] != b[field]]
+    comparable = a["set_hash"] == b["set_hash"] and len(differences) <= 1
+    print(("порівнювані" if comparable else "не порівнювані")
+          + ": змінені умови — " + (", ".join(differences) or "немає"))
+    return 0 if comparable else 1
 
 
 

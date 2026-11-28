@@ -1,0 +1,9 @@
+prompt_version     base.v1                  base.v4                  ≠
+set_hash           2eeadf91c793             2eeadf91c793             =
+profile            clean                    clean                    =
+judge_model        not-used                 not-used                 =
+rubric_version     rubric.v1                rubric.v1                =
+elapsed            147.9                    151.5                    ≠
+passed/failed      32/5  32/5
+кейси, що змінили вердикт: немає
+порівнювані: змінені умови — prompt_version

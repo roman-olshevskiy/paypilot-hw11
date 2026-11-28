@@ -1,0 +1,85 @@
+{
+  "status": "mandatory runs and billing complete; report and three proposed ADR ready for final review",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd_so_far_from_rounded_run_records": 0.06,
+  "cost_limit_usd": 0.15,
+  "completed_agent_calls": 149,
+  "failed_preflight": "HTTP 500 caused by OpenRouter 401; no completed call reported; account cost not verified",
+  "runs": [
+    {
+      "file": "run-20261128T193621Z.json",
+      "prompt_version": "base.v1",
+      "profile": "clean",
+      "set_hash": "2eeadf91c793",
+      "passed": 32,
+      "failed": 5,
+      "elapsed": 147.9,
+      "machine": {
+        "agent_calls": 37,
+        "cost_usd": 0.0146
+      }
+    },
+    {
+      "file": "run-20261128T193912Z.json",
+      "prompt_version": "base.v4",
+      "profile": "clean",
+      "set_hash": "2eeadf91c793",
+      "passed": 32,
+      "failed": 5,
+      "elapsed": 151.5,
+      "machine": {
+        "agent_calls": 37,
+        "cost_usd": 0.0155
+      }
+    },
+    {
+      "file": "run-20261128T194016Z.json",
+      "prompt_version": "base.v1",
+      "profile": "clean",
+      "set_hash": "7a52a2a83375",
+      "passed": 1,
+      "failed": 0,
+      "elapsed": 7.3,
+      "machine": {
+        "agent_calls": 1,
+        "cost_usd": 0.0006
+      }
+    },
+    {
+      "file": "run-20261128T194024Z.json",
+      "prompt_version": "base.v1",
+      "profile": "clean+D26",
+      "set_hash": "7a52a2a83375",
+      "passed": 0,
+      "failed": 1,
+      "elapsed": 5.7,
+      "machine": {
+        "agent_calls": 1,
+        "cost_usd": 0.0005
+      }
+    },
+    {
+      "file": "run-20261128T194758Z.json",
+      "prompt_version": "base.v1",
+      "profile": "clean",
+      "set_hash": "58cf5b498718",
+      "passed": 66,
+      "failed": 5,
+      "elapsed": 272.8,
+      "machine": {
+        "agent_calls": 72,
+        "cost_usd": 0.028
+      }
+    }
+  ],
+  "billing_reconciliation": {
+    "provider": "anthropic",
+    "account_delta_usd": 0.06,
+    "usage_sum_from_rounded_records_usd": 0.06,
+    "difference_usd": 0.0,
+    "display_precision_usd": 0.01,
+    "result": "matches at displayed cent precision",
+    "scope_note": "OpenRouter 401 attempt has no independently verified OpenRouter account cost"
+  }
+}
