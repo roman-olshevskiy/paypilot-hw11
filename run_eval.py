@@ -314,7 +314,22 @@ def compare(path_a: str, path_b: str) -> int:
     вердикт (поле "cases": id і passed). Код повернення:
       0 — порівнювані: set_hash однаковий і різниться не більше однієї умови;
       1 — не порівнювані."""
-    raise NotImplementedError("КРОК 6: compare() ще не написано")
+    a = json.loads(Path(path_a).read_text(encoding="utf-8"))
+    b = json.loads(Path(path_b).read_text(encoding="utf-8"))
+    for field in VERSION_FIELDS:
+        print(f"{field:<18} {str(a[field]):<24} {str(b[field]):<24} "
+              f"{'=' if a[field] == b[field] else '≠'}")
+    print(f"passed/failed      {a['passed']}/{a['failed']}  {b['passed']}/{b['failed']}")
+    old = {case["id"]: case["passed"] for case in a["cases"]}
+    new = {case["id"]: case["passed"] for case in b["cases"]}
+    changed = [case_id for case_id in sorted(old.keys() | new.keys())
+               if old.get(case_id) != new.get(case_id)]
+    print("кейси, що змінили вердикт: " + (", ".join(changed) or "немає"))
+    differences = [field for field in CONDITIONS if a[field] != b[field]]
+    comparable = a["set_hash"] == b["set_hash"] and len(differences) <= 1
+    print(("порівнювані" if comparable else "не порівнювані")
+          + ": змінені умови — " + (", ".join(differences) or "немає"))
+    return 0 if comparable else 1
 
 
 
