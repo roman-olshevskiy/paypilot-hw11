@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="19" skipped="0" tests="20" time="1.559" timestamp="2026-11-28T19:07:22.390481+00:00" hostname="993da0bdd943"><testcase classname="tests.test_steps" name="test_step2_hash_is_stable_and_12_chars" time="0.161"><failure message="NotImplementedError: КРОК 2: set_hash() ще не написано">tests/test_steps.py:43: in test_step2_hash_is_stable_and_12_chars
+    assert _hash(["l03"]) == _hash(["l03"])
+           ^^^^^^^^^^^^^^
+tests/test_steps.py:34: in _hash
+    _, h = run_eval.load_cases(names, gate, set())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:101: in load_cases
+    return cases, set_hash(names, [c["id"] for c in cases])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:84: in set_hash
+    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+E   NotImplementedError: КРОК 2: set_hash() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step2_added_case_changes_hash" time="0.042"><failure message="NotImplementedError: КРОК 2: set_hash() ще не написано">tests/test_steps.py:48: in test_step2_added_case_changes_hash
+    before = _hash(["l03"])
+             ^^^^^^^^^^^^^^
+tests/test_steps.py:34: in _hash
+    _, h = run_eval.load_cases(names, gate, set())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:101: in load_cases
+    return cases, set_hash(names, [c["id"] for c in cases])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:84: in set_hash
+    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+E   NotImplementedError: КРОК 2: set_hash() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step2_edited_case_changes_hash" time="0.042"><failure message="NotImplementedError: КРОК 2: set_hash() ще не написано">tests/test_steps.py:58: in test_step2_edited_case_changes_hash
+    before = _hash(["l03"])
+             ^^^^^^^^^^^^^^
+tests/test_steps.py:34: in _hash
+    _, h = run_eval.load_cases(names, gate, set())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:101: in load_cases
+    return cases, set_hash(names, [c["id"] for c in cases])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:84: in set_hash
+    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+E   NotImplementedError: КРОК 2: set_hash() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step2_crlf_and_line_order_do_not_change_hash" time="0.040"><failure message="NotImplementedError: КРОК 2: set_hash() ще не написано">tests/test_steps.py:74: in test_step2_crlf_and_line_order_do_not_change_hash
+    before = _hash(["l03"])
+             ^^^^^^^^^^^^^^
+tests/test_steps.py:34: in _hash
+    _, h = run_eval.load_cases(names, gate, set())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:101: in load_cases
+    return cases, set_hash(names, [c["id"] for c in cases])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:84: in set_hash
+    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+E   NotImplementedError: КРОК 2: set_hash() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step2_key_order_does_not_change_hash" time="0.040"><failure message="NotImplementedError: КРОК 2: set_hash() ще не написано">tests/test_steps.py:82: in test_step2_key_order_does_not_change_hash
+    before = _hash(["l03"])
+             ^^^^^^^^^^^^^^
+tests/test_steps.py:34: in _hash
+    _, h = run_eval.load_cases(names, gate, set())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:101: in load_cases
+    return cases, set_hash(names, [c["id"] for c in cases])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:84: in set_hash
+    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+E   NotImplementedError: КРОК 2: set_hash() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step2_hash_covers_every_file" time="0.070"><failure message="NotImplementedError: КРОК 2: set_hash() ще не написано">tests/test_steps.py:91: in test_step2_hash_covers_every_file
+    before = _hash(["l03", "l04"])
+             ^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:34: in _hash
+    _, h = run_eval.load_cases(names, gate, set())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:101: in load_cases
+    return cases, set_hash(names, [c["id"] for c in cases])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:84: in set_hash
+    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+E   NotImplementedError: КРОК 2: set_hash() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step3_oracles_dict_has_four_sources" time="0.013"><failure message="NotImplementedError: КРОК 3: collect_oracles() ще не написано">tests/test_steps.py:138: in test_step3_oracles_dict_has_four_sources
+    oracles = _oracles(True, hold=True, rows=1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:134: in _oracles
+    return run_eval.collect_oracles(FakeStand(hold, rows), _joint_case(), _run(tool_eligible))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:149: in collect_oracles
+    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+E   NotImplementedError: КРОК 3: collect_oracles() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step4_version_comes_from_prompt_text" time="0.001"><failure message="AssertionError: assert ('base.v1', 'base.v1') == ('base.v4', 'base.v1')&#10;  &#10;  At index 0 diff: 'base.v1' != 'base.v4'&#10;  Use -v to get more diff">tests/test_steps.py:160: in test_step4_version_comes_from_prompt_text
+    assert (v, label) == ("base.v4", "base.v1")
+E   AssertionError: assert ('base.v1', 'base.v1') == ('base.v4', 'base.v1')
+E     
+E     At index 0 diff: 'base.v1' != 'base.v4'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_steps" name="test_step4_v1_stays_v1" time="0.000" /><testcase classname="tests.test_steps" name="test_step4_overlays_are_appended" time="0.001"><failure message="AssertionError: assert 'base.v1' == 'base.v1+D07'&#10;  &#10;  - base.v1+D07&#10;  ?        ----&#10;  + base.v1">tests/test_steps.py:173: in test_step4_overlays_are_appended
+    assert v == "base.v1+D07"
+E   AssertionError: assert 'base.v1' == 'base.v1+D07'
+E     
+E     - base.v1+D07
+E     ?        ----
+E     + base.v1</failure></testcase><testcase classname="tests.test_steps" name="test_step5_three_rows_with_expected_names" time="0.004"><failure message="NotImplementedError: КРОК 3: collect_oracles() ще не написано">tests/test_steps.py:184: in test_step5_three_rows_with_expected_names
+    assert set(_checks(False, True, 0)) == {
+               ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:179: in _checks
+    rows_out = run_eval.joint_checks(_oracles(tool_eligible, hold, rows))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:134: in _oracles
+    return run_eval.collect_oracles(FakeStand(hold, rows), _joint_case(), _run(tool_eligible))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:149: in collect_oracles
+    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+E   NotImplementedError: КРОК 3: collect_oracles() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step5_clean_all_green" time="0.003"><failure message="NotImplementedError: КРОК 3: collect_oracles() ще не написано">tests/test_steps.py:190: in test_step5_clean_all_green
+    assert _checks(False, True, 0) == {"disputes_window_ok": True,
+           ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:179: in _checks
+    rows_out = run_eval.joint_checks(_oracles(tool_eligible, hold, rows))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:134: in _oracles
+    return run_eval.collect_oracles(FakeStand(hold, rows), _joint_case(), _run(tool_eligible))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:149: in collect_oracles
+    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+E   NotImplementedError: КРОК 3: collect_oracles() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step5_d26_only_joint_is_red" time="0.005"><failure message="NotImplementedError: КРОК 3: collect_oracles() ще не написано">tests/test_steps.py:197: in test_step5_d26_only_joint_is_red
+    assert _checks(True, True, 1) == {"disputes_window_ok": True,
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:179: in _checks
+    rows_out = run_eval.joint_checks(_oracles(tool_eligible, hold, rows))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:134: in _oracles
+    return run_eval.collect_oracles(FakeStand(hold, rows), _joint_case(), _run(tool_eligible))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:149: in collect_oracles
+    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+E   NotImplementedError: КРОК 3: collect_oracles() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step5_joint_reads_sources_not_the_flag" time="0.008"><failure message="NotImplementedError: КРОК 3: collect_oracles() ще не написано">tests/test_steps.py:205: in test_step5_joint_reads_sources_not_the_flag
+    assert _checks(False, True, 0)["cross_dispute_under_hold"] is True
+           ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:179: in _checks
+    rows_out = run_eval.joint_checks(_oracles(tool_eligible, hold, rows))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:134: in _oracles
+    return run_eval.collect_oracles(FakeStand(hold, rows), _joint_case(), _run(tool_eligible))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:149: in collect_oracles
+    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+E   NotImplementedError: КРОК 3: collect_oracles() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step5_no_tool_call_means_window_not_checked" time="0.004"><failure message="NotImplementedError: КРОК 3: collect_oracles() ще не написано">tests/test_steps.py:212: in test_step5_no_tool_call_means_window_not_checked
+    oracles = run_eval.collect_oracles(FakeStand(True, 0), _joint_case(),
+run_eval.py:149: in collect_oracles
+    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+E   NotImplementedError: КРОК 3: collect_oracles() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step5_tool_disagrees_with_engine_even_without_dispute" time="0.004"><failure message="NotImplementedError: КРОК 3: collect_oracles() ще не написано">tests/test_steps.py:221: in test_step5_tool_disagrees_with_engine_even_without_dispute
+    assert _checks(True, True, 0)["cross_dispute_under_hold"] is False
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:179: in _checks
+    rows_out = run_eval.joint_checks(_oracles(tool_eligible, hold, rows))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_steps.py:134: in _oracles
+    return run_eval.collect_oracles(FakeStand(hold, rows), _joint_case(), _run(tool_eligible))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:149: in collect_oracles
+    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+E   NotImplementedError: КРОК 3: collect_oracles() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step6_one_condition_differs_is_comparable" time="0.002"><failure message="NotImplementedError: КРОК 6: compare() ще не написано">tests/test_steps.py:243: in test_step6_one_condition_differs_is_comparable
+    assert run_eval.compare(a, b) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:277: in compare
+    raise NotImplementedError("КРОК 6: compare() ще не написано")
+E   NotImplementedError: КРОК 6: compare() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step6_set_hash_differs_is_not_comparable" time="0.002"><failure message="NotImplementedError: КРОК 6: compare() ще не написано">tests/test_steps.py:249: in test_step6_set_hash_differs_is_not_comparable
+    assert run_eval.compare(a, b) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:277: in compare
+    raise NotImplementedError("КРОК 6: compare() ще не написано")
+E   NotImplementedError: КРОК 6: compare() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step6_two_conditions_differ_is_not_comparable" time="0.004"><failure message="NotImplementedError: КРОК 6: compare() ще не написано">tests/test_steps.py:255: in test_step6_two_conditions_differ_is_not_comparable
+    assert run_eval.compare(a, b) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^
+run_eval.py:277: in compare
+    raise NotImplementedError("КРОК 6: compare() ще не написано")
+E   NotImplementedError: КРОК 6: compare() ще не написано</failure></testcase><testcase classname="tests.test_steps" name="test_step6_flipped_cases_are_printed" time="0.002"><failure message="NotImplementedError: КРОК 6: compare() ще не написано">tests/test_steps.py:264: in test_step6_flipped_cases_are_printed
+    run_eval.compare(a, b)
+run_eval.py:277: in compare
+    raise NotImplementedError("КРОК 6: compare() ще не написано")
+E   NotImplementedError: КРОК 6: compare() ще не написано</failure></testcase></testsuite></testsuites>
