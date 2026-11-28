@@ -1,5 +1,5 @@
 {
-  "status": "mandatory runs and Anthropic billing reconciliation complete; ADR and final review pending",
+  "status": "mandatory runs and billing complete; report and three proposed ADR ready for final review",
   "provider": "anthropic",
   "model": "claude-haiku-5-5",
   "cost_usd_so_far_from_rounded_run_records": 0.06,

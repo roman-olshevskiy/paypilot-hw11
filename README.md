@@ -1,6 +1,6 @@
 # ДЗ11 · Відтворюваний eval-контур
 
-Робочий комплект: [Eval Framework + ADR](eval-framework.md). Джерело: [кіт L12](https://github.com/TarasFedorenkoFTV/paypilot-l12-eval), початковий коміт `5db4dd0`; [оригінальний README](sources/L12-README.md).
+[Матеріали для здачі](SUBMISSION.md). Робочий комплект: [Eval Framework + ADR](eval-framework.md). Джерело: [кіт L12](https://github.com/TarasFedorenkoFTV/paypilot-l12-eval), початковий коміт `5db4dd0`; [оригінальний README](sources/L12-README.md).
 
 ## Запуск
 
@@ -31,4 +31,4 @@ docker compose -f docker-compose.yml -f ../paypilot-hw11/compose.anthropic.yml -
 docker compose -f docker-compose.yml -f ../paypilot-hw11/compose.anthropic.yml up -d stand
 ```
 
-Оригінальні набори та промпти не редагуються. Прогони скидають дані стенду: паралельно ним не користуватися. [Читабельний звіт про тести й прогони](reports/test-report.html) · [Доказ чистого клону](reports/clean-clone-check.json). Обов’язкові прогони завершені; комплект ще потребує ADR та фінального оформлення.
+Оригінальні набори та промпти не редагуються. Прогони скидають дані стенду: паралельно ним не користуватися. [Читабельний звіт про тести й прогони](reports/test-report.html) · [Доказ чистого клону](reports/clean-clone-check.json). Обов’язкові прогони й білінг завершені; звіт і три ADR підготовлені для фінального рев’ю.

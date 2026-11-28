@@ -1,0 +1,18 @@
+{
+  "review_date": "2026-11-28",
+  "local_markdown_links_checked": 46,
+  "issues": [],
+  "raw_run_records_unchanged": 5,
+  "step_tests_passed": 20,
+  "executable_code_unchanged_since_clean_clone": true,
+  "adr_count": 3,
+  "adr_status": "proposed pending review",
+  "notes": [
+    "No paid reruns needed for documentation-only changes.",
+    "ADR drafts are explicitly AI-assisted, not represented as independent authorship."
+  ],
+  "main_report_words": 1483,
+  "main_report_words_before_shortening": 1799,
+  "mandatory_runs": 5,
+  "billing_confirmed_usd": 0.06
+}
